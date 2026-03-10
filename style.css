@@ -1,0 +1,383 @@
+/* NAVBAR */
+
+.navbar{
+    width:100%;
+    background:#0d1117;
+    padding:15px 30px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+
+.logo{
+    font-size:20px;
+    font-weight:bold;
+    color:#00ffe7;
+}
+
+.nav-links a{
+    color:white;
+    text-decoration:none;
+    margin-left:20px;
+    font-weight:500;
+}
+
+.nav-links a:hover{
+    color:#00ffe7;
+}
+/* ===============================
+   NEURAL AI BACKGROUND
+================================ */
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: radial-gradient(circle at 20% 30%, #1a1a2e, #0f0f1b 70%);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow-x: hidden;
+}
+
+/* Animated neural glow layer */
+body::before {
+    content: "";
+    position: fixed;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(0, 255, 255, 0.08) 1px, transparent 1px);
+    background-size: 50px 50px;
+    animation: moveNeural 20s linear infinite;
+    z-index: -1;
+}
+
+@keyframes moveNeural {
+    from { transform: translate(0, 0); }
+    to { transform: translate(-200px, -200px); }
+}
+
+/* ===============================
+   TITLE
+================================ */
+
+h1 {
+    margin-top: 40px;
+    font-size: 42px;
+    letter-spacing: 2px;
+    background: linear-gradient(90deg, #00f2ff, #7b2ff7);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.subtitle {
+    color: #b3cfff;
+    margin-bottom: 30px;
+}
+
+/* ===============================
+   PROGRESS BAR
+================================ */
+
+#progress-container {
+    width: 90%;
+    max-width: 650px;
+    height: 10px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 20px;
+}
+
+#progress-bar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #00f2ff, #7b2ff7);
+    box-shadow: 0 0 15px #00f2ff;
+    transition: width 0.5s ease;
+}
+
+/* ===============================
+   CARDS
+================================ */
+
+#quiz-box,
+#result-box {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(25px);
+    border-radius: 20px;
+    padding: 35px;
+    width: 90%;
+    max-width: 650px;
+    margin-bottom: 40px;
+    box-shadow: 0 0 40px rgba(0, 242, 255, 0.15);
+    animation: fadeUp 0.7s ease;
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===============================
+   QUESTION
+================================ */
+
+#question {
+    margin-bottom: 20px;
+    font-size: 20px;
+}
+
+/* ===============================
+   OPTIONS
+================================ */
+
+#options button {
+    width: 100%;
+    padding: 15px;
+    margin: 12px 0;
+    border-radius: 12px;
+    border: 1px solid rgba(0, 242, 255, 0.2);
+    cursor: pointer;
+    font-size: 15px;
+    background: rgba(20, 20, 40, 0.8);
+    color: white;
+    transition: all 0.3s ease;
+}
+
+#options button:hover {
+    background: linear-gradient(90deg, #00f2ff22, #7b2ff722);
+    transform: scale(1.03);
+    box-shadow: 0 0 20px #00f2ff55;
+}
+
+/* ===============================
+   MAIN BUTTONS
+================================ */
+
+button {
+    background: linear-gradient(90deg, #00f2ff, #7b2ff7);
+    border: none;
+    padding: 12px 25px;
+    margin-top: 15px;
+    border-radius: 30px;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    box-shadow: 0 0 25px #00f2ff;
+    transform: scale(1.05);
+}
+
+/* ===============================
+   RESULT TEXT
+================================ */
+
+#result-text {
+    margin-top: 10px;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+/* Winner Glow Effect */
+.winner {
+    font-size: 20px;
+    font-weight: bold;
+    color: #00f2ff;
+    text-shadow: 0 0 10px #00f2ff, 0 0 20px #7b2ff7;
+    animation: pulse 1.5s infinite alternate;
+}
+
+@keyframes pulse {
+    from { text-shadow: 0 0 5px #00f2ff; }
+    to { text-shadow: 0 0 20px #7b2ff7; }
+}
+
+/* ===============================
+   CHART
+================================ */
+
+#resultChart {
+    display: block;
+    width: 100%;
+    max-width: 750px;   /* Bigger */
+    height: 550px !important;  /* Taller */
+    margin: 40px auto;
+}
+
+#result-box {
+    max-width: 900px;
+}
+
+/* ===============================
+   HIDDEN
+================================ */
+
+.hidden {
+    display: none;
+}
+#ai-status {
+    font-family: monospace;
+    color: #00ffe7;
+    font-size: 16px;
+    letter-spacing: 1px;
+    animation: pulseText 1s infinite alternate;
+}
+
+@keyframes pulseText {
+    from { opacity: 0.5; }
+    to { opacity: 1; }
+}
+
+.winner {
+    color: #00ffe7;
+    font-weight: bold;
+    text-shadow: 0 0 10px #00ffe7,
+                 0 0 20px #00ffe7,
+                 0 0 40px #00ffe7;
+    animation: winnerPulse 1.5s infinite alternate;
+}
+
+@keyframes winnerPulse {
+    from { transform: scale(1); }
+    to { transform: scale(1.08); }
+}
+#advice-box {
+    margin-top: 20px;
+    padding: 20px;
+    border-radius: 12px;
+    background: rgba(0,255,255,0.08);
+    border: 1px solid rgba(0,255,255,0.3);
+    box-shadow: 0 0 20px rgba(0,255,255,0.2);
+}
+
+#advice-box h3 {
+    color: #00f2ff;
+    margin-bottom: 10px;
+}
+
+#advice-text {
+    font-size: 15px;
+    line-height: 1.6;
+}
+.advisor-box{
+    width:90%;
+    max-width:650px;
+    margin:40px auto;
+    padding:30px;
+    border-radius:20px;
+    background:rgba(255,255,255,0.05);
+    backdrop-filter:blur(20px);
+    box-shadow:0 0 30px rgba(0,255,255,0.1);
+}
+
+#user-situation{
+    width:100%;
+    margin-top:10px;
+    padding:12px;
+    border-radius:10px;
+    border:none;
+    resize:none;
+    background:#1c1c2e;
+    color:white;
+}
+
+#ai-response{
+    margin-top:20px;
+    padding:15px;
+    border-radius:10px;
+    background:rgba(0,255,255,0.08);
+    font-style:italic;
+}
+.advisor{
+    margin-top:60px;
+    text-align:center;
+}
+
+textarea{
+    width:80%;
+    max-width:500px;
+    height:120px;
+    padding:10px;
+    border-radius:10px;
+    border:none;
+    margin-top:10px;
+}
+/* AI Pipeline */
+
+/* Pipeline Layout */
+
+/* PIPELINE SECTION */
+
+.step-section{
+padding:100px 20px;
+max-width:1000px;
+margin:auto;
+text-align:center;
+}
+
+/* TITLE */
+
+.pipeline-title{
+font-size:28px;
+color:#00ffe7;
+margin-bottom:50px;
+}
+
+/* GRID LAYOUT */
+
+.pipeline{
+display:grid;
+grid-template-columns:repeat(2, 1fr);
+gap:40px;
+max-width:800px;
+margin:auto;
+}
+
+/* CARD DESIGN */
+
+.pipeline-box{
+background:rgba(255,255,255,0.08);
+backdrop-filter:blur(10px);
+border:1px solid rgba(255,255,255,0.2);
+padding:30px;
+border-radius:16px;
+text-align:center;
+color:white;
+transition:0.3s;
+}
+
+/* HOVER EFFECT */
+
+.pipeline-box:hover{
+transform:translateY(-8px);
+box-shadow:0 15px 40px rgba(0,255,231,0.25);
+}
+
+/* CARD TITLE */
+
+.pipeline-box h3{
+font-size:20px;
+margin-bottom:12px;
+}
+
+/* CARD TEXT */
+
+.pipeline-box p{
+font-size:15px;
+line-height:1.6;
+color:#d6d6d6;
+}

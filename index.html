@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>MoralMind – AI Based Moral Decision Simulator</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<!-- ============================= -->
+<!-- NAVBAR -->
+<!-- ============================= -->
+
+<nav class="navbar">
+
+<div class="logo">
+MoralMind AI
+</div>
+
+<div class="nav-links">
+<a href="#quiz-section">Simulation</a>
+<a href="#advisor-section">Ethical Advisor</a>
+<a href="about.html">About</a>
+</div>
+
+</nav>
+
+<!-- ============================= -->
+<!-- QUIZ SECTION -->
+<!-- ============================= -->
+
+<section id="quiz-section">
+
+<div class="container">
+
+<h1>MoralMind</h1>
+<p class="subtitle">AI Based Moral Decision Simulator</p>
+
+<!-- Progress Bar -->
+<div id="progress-container">
+<div id="progress-bar"></div>
+</div>
+
+<!-- Quiz Box -->
+
+<div id="quiz-box">
+
+<div id="progress"></div>
+
+<div class="question-card">
+
+<h2 id="question">Question will appear here</h2>
+
+<div id="options">
+<!-- Options will be inserted dynamically -->
+</div>
+
+</div>
+
+<button id="next-btn">Next</button>
+
+</div>
+
+<!-- ============================= -->
+<!-- RESULT SECTION -->
+<!-- ============================= -->
+
+<div id="result-box" class="hidden">
+
+<h2>Your Result</h2>
+
+
+<p id="result-text"></p>
+
+<!-- AI Advice Box -->
+
+
+
+<!-- Radar Chart -->
+
+<canvas id="resultChart"></canvas>
+
+<br>
+
+<button id="restart-btn">Restart Simulation</button>
+
+<button id="download-btn">Download Report (PDF)</button>
+<br>
+
+<button onclick="document.getElementById('advisor-section').scrollIntoView({behavior:'smooth'})">
+Ask AI Ethical Advisor
+</button>
+</div>
+
+</div>
+
+</section>
+
+<!-- ============================= -->
+<!-- AI ETHICAL ADVISOR -->
+<!-- ============================= -->
+
+<section id="advisor-section" class="advisor">
+
+<h2>AI Ethical Advisor</h2>
+
+<p>Describe your situation and get ethical guidance.</p>
+
+<textarea 
+id="user-situation"
+placeholder="Example: My friend cheated in an exam. What should I do?"
+rows="4"></textarea>
+
+<br>
+
+<button onclick="generateAdvice()">Get Advice</button>
+
+<p id="advisor-result"></p>
+
+</section>
+
+
+
+<!-- ============================= -->
+<!-- SCRIPTS -->
+<!-- ============================= -->
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script src="script.js"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+</body>
+</html>
